@@ -1,0 +1,18 @@
+<div class="app-container">
+    <header class="app-header">
+        <div class="header-content">
+            <h1>{{ title }}</h1>
+            <nav>
+                <a routerLink="/people" routerLinkActive="active">People List</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <router-outlet></router-outlet>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2024 People Management System. Built with Angular 7/8.</p>
+    </footer>
+</div>

@@ -1,0 +1,58 @@
+<div class="container">
+    <h1>Edit Person</h1>
+
+    <div *ngIf="loading" class="loading">
+        <p>Loading person details...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error">
+        <p>{{ error }}</p>
+        <button (click)="loadPerson()" class="btn btn-primary">Retry</button>
+        <button (click)="cancel()" class="btn btn-secondary">Back to List</button>
+    </div>
+
+    <div *ngIf="success" class="success">
+        <p>✓ Person updated successfully! Redirecting...</p>
+    </div>
+
+    <div *ngIf="!loading && !error && person" class="form-container">
+        <div class="person-info">
+            <img [src]="person.avatar" [alt]="person.first_name" class="avatar">
+            <div class="info">
+                <p><strong>ID:</strong> {{ person.id }}</p>
+                <p><strong>Email:</strong> {{ person.email }}</p>
+            </div>
+        </div>
+
+        <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="first_name">First Name *</label>
+                <input type="text" id="first_name" formControlName="first_name" class="form-control"
+                    [class.invalid]="editForm.get('first_name').invalid && editForm.get('first_name').touched">
+                <div *ngIf="editForm.get('first_name').invalid && editForm.get('first_name').touched"
+                    class="error-message">
+                    First name is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name *</label>
+                <input type="text" id="last_name" formControlName="last_name" class="form-control"
+                    [class.invalid]="editForm.get('last_name').invalid && editForm.get('last_name').touched">
+                <div *ngIf="editForm.get('last_name').invalid && editForm.get('last_name').touched"
+                    class="error-message">
+                    Last name is required
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || submitting">
+                    {{ submitting ? 'Updating...' : 'Update Person' }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="submitting">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
